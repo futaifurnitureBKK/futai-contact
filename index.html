@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Futai Furniture · ติดต่อเรา</title>
+<meta name="description" content="Futai Furniture — ติดต่อเราผ่าน LINE, Shopee และ TikTok" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #faf5ec;
+    --fg: #2c2117;
+    --fg-dim: #7a6a58;
+    --card: rgba(44,33,23,0.04);
+    --card-hover: rgba(44,33,23,0.08);
+    --border: rgba(44,33,23,0.14);
+    --accent: #c0703c;
+    --accent-ink: #ffffff;
+    --radius: 20px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #18120c;
+      --fg: #f4ece0;
+      --fg-dim: #c9b9a6;
+      --card: rgba(244,236,224,0.06);
+      --card-hover: rgba(244,236,224,0.11);
+      --border: rgba(244,236,224,0.16);
+      --accent: #e3914f;
+      --accent-ink: #1b1109;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #18120c;
+    --fg: #f4ece0;
+    --fg-dim: #c9b9a6;
+    --card: rgba(244,236,224,0.06);
+    --card-hover: rgba(244,236,224,0.11);
+    --border: rgba(244,236,224,0.16);
+    --accent: #e3914f;
+    --accent-ink: #1b1109;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans Thai", "Fraunces", system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 56px 20px 40px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mark {
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, var(--accent), #8a4e26);
+    color: var(--accent-ink);
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    font-size: 1.9rem;
+    box-shadow: 0 14px 30px -10px rgba(0,0,0,0.35);
+  }
+
+  h1 {
+    font-family: "Fraunces", "Noto Sans Thai", serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .tagline {
+    color: var(--fg-dim);
+    font-size: 0.98rem;
+    margin-top: 8px;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 320px;
+  }
+
+  nav.links {
+    width: 100%;
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--fg);
+    transition: transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .link:hover, .link:focus-visible {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+    outline: none;
+  }
+  .link:focus-visible { box-shadow: 0 0 0 3px rgba(192,112,60,0.45); }
+
+  .chip {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chip svg { width: 23px; height: 23px; }
+  .chip.line { background: #06c755; }
+  .chip.shopee { background: #ee4d2d; }
+  .chip.tiktok { background: #11141a; border: 1px solid var(--border); }
+
+  .text { flex: 1; min-width: 0; }
+  .label { font-weight: 700; font-size: 1rem; }
+  .sub { color: var(--fg-dim); font-size: 0.85rem; margin-top: 2px; }
+
+  .arrow { color: var(--fg-dim); width: 18px; height: 18px; flex: none; }
+
+  .footer {
+    margin-top: 36px;
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  .fade { opacity: 0; transform: translateY(12px); animation: rise .55s ease forwards; }
+  nav.links .link:nth-child(1) { animation: rise .55s ease forwards; animation-delay: .08s; opacity: 0; transform: translateY(12px); }
+  nav.links .link:nth-child(2) { animation: rise .55s ease forwards; animation-delay: .16s; opacity: 0; transform: translateY(12px); }
+  nav.links .link:nth-child(3) { animation: rise .55s ease forwards; animation-delay: .24s; opacity: 0; transform: translateY(12px); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade, nav.links .link { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .link { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="mark fade">F</div>
+    <h1 class="fade">Futai Furniture</h1>
+    <p class="tagline fade">เฟอร์นิเจอร์คุณภาพดี ราคาคุ้มค่า — ติดต่อเราได้ตามช่องทางด้านล่าง</p>
+
+    <nav class="links">
+      <a class="link" href="https://line.me/ti/p/-zPGfSGDPH" target="_blank" rel="noopener">
+        <span class="chip line">
+          <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2C6.48 2 2 5.73 2 10.3c0 4.1 3.53 7.53 8.3 8.18.32.07.76.21.87.49.1.25.07.65.03.9l-.14.84c-.04.25-.19.96.84.53 1.04-.44 5.58-3.29 7.62-5.63C21.1 13.9 22 12.2 22 10.3 22 5.73 17.52 2 12 2zM8.6 13h-1.9V9h.86v3.14h1.04V13zm1.9 0h-.86V9h.86v4zm3.9 0h-.84l-1.44-2.22V13h-.86V9h.86l1.42 2.2V9h.86v4zm2.86-3.14h-1.3v.66h1.26v.78h-1.26v.7h1.3V13h-2.16V9h2.16v.86z"/></svg>
+        </span>
+        <span class="text">
+          <span class="label">LINE</span>
+          <span class="sub">แชทสอบถาม / สั่งซื้อ</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="link" href="https://shopee.co.th/furniture_bkk?entryPoint=ShopBySearch&searchKeyword=furniture_bkk" target="_blank" rel="noopener">
+        <span class="chip shopee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M5 7h14l-1 13H6L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        </span>
+        <span class="text">
+          <span class="label">Shopee</span>
+          <span class="sub">furniture_bkk</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="link" href="https://www.tiktok.com/@futaifurniture" target="_blank" rel="noopener">
+        <span class="chip tiktok">
+          <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M16.5 3c.4 2.3 1.7 3.8 4 4v2.8c-1.4 0-2.7-.4-4-1.1v6.9c0 3.6-2.9 6.5-6.5 6.5S3.5 19.2 3.5 15.6 6.4 9.1 10 9.1c.4 0 .8 0 1.2.1v3c-.4-.1-.8-.2-1.2-.2-1.9 0-3.5 1.6-3.5 3.6s1.6 3.6 3.5 3.6 3.5-1.6 3.5-3.6V3h3.5z"/></svg>
+        </span>
+        <span class="text">
+          <span class="label">TikTok</span>
+          <span class="sub">@futaifurniture</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+
+    <p class="footer fade">© 2026 Futai Furniture</p>
+  </main>
+</body>
+</html>
